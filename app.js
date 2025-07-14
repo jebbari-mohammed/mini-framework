@@ -1,7 +1,20 @@
 import { useEffect, useRef, useState } from "./framework/hooks.js"
 import { jsx } from "./framework/jsx.js"
+import { Render } from "./framework/render.js";
 import { Router } from "./framework/router.js"
 
+// Initialize router when framework loads
+if (typeof window !== 'undefined') {
+    setTimeout(Router.initRouter, 0);
+}
+// creat root element
+const jsxRoot = jsx("div", { class: "root" }, '')
+
+const rootElement = Render.createElement(jsxRoot)
+
+document.body.prepend(rootElement)
+
+Render.init(rootElement)
 
 function App() {
 
@@ -206,3 +219,4 @@ function App() {
 
     return vdom
 }
+Render.render(App)
