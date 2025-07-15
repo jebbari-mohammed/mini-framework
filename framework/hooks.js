@@ -1,5 +1,8 @@
 // Hooks implementation
 
+import { App } from "../app.js"
+import { Render } from "./render.js"
+
 let states = []
 let stateIndex = 0
 let refs = []
@@ -14,8 +17,8 @@ function useState(initialValue) {
     function setState(newValue) {
         states[currentIndex] = typeof newValue === 'function' ? newValue(states[currentIndex]) : newValue
         // Import render from main framework
-        if (typeof render !== 'undefined') {
-            render()
+        if (typeof Render.render(App) !== 'undefined') {
+            Render.render(App)
         }
     }
 
@@ -57,4 +60,4 @@ function resetHookIndices() {
 }
 
 
-export {useState, useEffect, useRef, resetHookIndices}
+export { useState, useEffect, useRef, resetHookIndices }

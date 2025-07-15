@@ -7,6 +7,7 @@ import { Router } from "./framework/router.js"
 if (typeof window !== 'undefined') {
     setTimeout(Router.initRouter, 0);
 }
+
 // creat root element
 const jsxRoot = jsx("div", { class: "root" }, '')
 
@@ -16,7 +17,9 @@ document.body.prepend(rootElement)
 
 Render.init(rootElement)
 
-function App() {
+
+
+export function App() {
 
     const [todos, setTodos] = useState([])
     // const [filter, setFilter] = useState("all")
@@ -149,7 +152,12 @@ function App() {
         )
     }
 
-    const vdom = jsx("div", null,
+    function Fragment({ children }) {
+        return children;
+    }
+
+    const vdom = jsx(Fragment, null,
+
         jsx("section", { class: "todoapp" },
             jsx("header", { class: "header" },
                 jsx("h1", null, "todos"),
@@ -214,8 +222,7 @@ function App() {
             jsx("p", null, "Double-click to edit a todo"),
             jsx("p", null, "Created by LMOMENYIKIN Team"),
             jsx("p", null, "Part of LMOMENYIKIN")
-        )
-    )
+        ))
 
     return vdom
 }

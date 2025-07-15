@@ -1,5 +1,8 @@
+import { App } from "../app.js"
+import { Render } from "./render.js"
+
 // Router functionality
-export const Router = (function() {
+export const Router = (function () {
     let currentRoute = "/"
 
     function useRouter() {
@@ -8,8 +11,8 @@ export const Router = (function() {
             currentRoute = path
             window.location.hash = path === "/" ? "" : path
 
-            if (typeof render !== 'undefined') {
-                render()
+            if (typeof Render.render(App) !== 'undefined') {
+                Render.render(App)
             }
         }
 
@@ -26,8 +29,8 @@ export const Router = (function() {
             const hash = window.location.hash.slice(1) || "/"
             if (hash !== currentRoute) {
                 currentRoute = hash
-                if (typeof render !== 'undefined') {
-                    render()
+                if (typeof Render.render(App) !== 'undefined') {
+                    Render.render(App)
                 }
             }
         }

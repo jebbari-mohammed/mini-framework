@@ -1,3 +1,4 @@
+import { DOMDiff } from "./dom-diff.js"
 import { resetHookIndices } from "./hooks.js"
 import { VirtualDOM } from "./virtual-dom.js"
 
@@ -23,19 +24,26 @@ export const Render = (function () {
         // Generate new Virtual DOM
         const newVDOM = VirtualDOM.createVirtualNode(App())
 
-        
-
+        console.log(newVDOM);
 
         if (!currentVDOM || !currentRealDOM) {
-            // Initial render - create everything from scratch
             rootElement.innerHTML = ''
-            currentRealDOM = VirtualDOM.createRealElement(newVDOM)
+            if (Array.isArray(newVDOM)) {
+                currentRealDOM = document.createDocumentFragment()
+                newVDOM.forEach(vnode => {
+                    const el = VirtualDOM.createRealElement(vnode)
+                    currentRealDOM.appendChild(el)
+                })
+            } else {
+                currentRealDOM = VirtualDOM.createRealElement(newVDOM)
+            }
             rootElement.appendChild(currentRealDOM)
             currentVDOM = newVDOM
         } else {
-            // Subsequent renders - use Virtual DOM diffing
-            // This automatically updates only changed elements!
-            DOMDiff.diffVirtualDOM(currentVDOM, newVDOM, currentRealDOM)
+
+            console.log(currentRealDOM);
+            
+            DOMDiff.diffVirtualDOM(currentVDOM, newVDOM[0], currentRealDOM)
             currentVDOM = newVDOM
         }
     }
