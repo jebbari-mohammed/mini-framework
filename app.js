@@ -68,12 +68,6 @@ export function App() {
         setTodos(prev => prev.filter(todo => !todo.completed))
     }
 
-    // Toggle all todos
-    function toggleAll() {
-        const allCompleted = todos.every(todo => todo.completed)
-        setTodos(prev => prev.map(todo => ({ ...todo, completed: !allCompleted })))
-    }
-
     // Filter todos based on current route
     const filteredTodos = todos.filter(todo => {
         if (currentRoute === "/active") return !todo.completed
@@ -81,9 +75,23 @@ export function App() {
         return true
     })
 
+      // Toggle all todos
+    function toggleAll() {
+            const allCompleted = filteredTodos.every(todo => todo.completed)
+        setTodos(prev => prev.map(todo => ({ ...todo, completed: !allCompleted })))
+    }
+
     const activeTodos = todos.filter(todo => !todo.completed)
     const completedTodos = todos.filter(todo => todo.completed)
 
+    function handelFocus(e) {
+        if (currentRoute !== "/") {
+            setTimeout(() => {
+                e.target.blur()
+            }, 0)
+        }
+
+    }
 
     useEffect(() => {
         inputRef.current?.focus()
@@ -122,9 +130,11 @@ export function App() {
             }
         }
 
+
         return jsx("li", {
             class: `${todo.completed ? "completed" : ""}${isEditing ? "editing" : ""}`,
-            "data-testid": "todo-item"
+            "data-testid": "todo-item",
+
         },
             jsx("div", { class: "view" },
                 jsx("input", {
@@ -132,13 +142,15 @@ export function App() {
                     type: "checkbox",
                     "data-testid": "todo-item-toggle",
                     checked: todo.completed,
-                    onChange: () => toggleTodo(todo.id)
+                    onChange: () => toggleTodo(todo.id),
+                    onfocus: (e) => handelFocus(e, todo.id)
                 }),
                 jsx("label", { "data-testid": "todo-item-label", onDblClick: handleEdit }, todo.text),
                 jsx("button", {
                     class: "destroy",
                     "data-testid": "todo-item-button",
                     onClick: () => deleteTodo(todo.id)
+
                 })
             ),
             isEditing && jsx("input", {
