@@ -21,29 +21,22 @@ export const Render = (function () {
 
         if (!rootElement) return
 
-        // Generate new Virtual DOM
-        const newVDOM = VirtualDOM.createVirtualNode(App())
+        const [jsxBody, footer] = App()
 
-        console.log(newVDOM);
+        // Generate new Virtual DOM
+        const newVDOM = VirtualDOM.createVirtualNode(jsxBody)
+
 
         if (!currentVDOM || !currentRealDOM) {
             rootElement.innerHTML = ''
-            if (Array.isArray(newVDOM)) {
-                currentRealDOM = document.createDocumentFragment()
-                newVDOM.forEach(vnode => {
-                    const el = VirtualDOM.createRealElement(vnode)
-                    currentRealDOM.appendChild(el)
-                })
-            } else {
-                currentRealDOM = VirtualDOM.createRealElement(newVDOM)
-            }
-            rootElement.appendChild(currentRealDOM)
+            currentRealDOM = VirtualDOM.createRealElement(newVDOM)
+            const footerDOM = VirtualDOM.createRealElement(VirtualDOM.createVirtualNode(footer))
+            console.log(footer, footerDOM);
+            rootElement.append(currentRealDOM, footerDOM)
             currentVDOM = newVDOM
         } else {
 
-            console.log(currentRealDOM);
-            
-            DOMDiff.diffVirtualDOM(currentVDOM, newVDOM[0], currentRealDOM)
+            DOMDiff.diffVirtualDOM(currentVDOM, newVDOM, currentRealDOM)
             currentVDOM = newVDOM
         }
     }

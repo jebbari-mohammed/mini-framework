@@ -3,14 +3,6 @@ export const VirtualDOM = (function () {
 
     function createVirtualNode(node) {
 
-        if (Array.isArray(node)) {
-            return node
-                .flat()
-                .filter(child => child !== null && child !== undefined)
-                .map(createVirtualNode)
-        }
-
-
         if (typeof node === 'string' || typeof node === 'number') {
             return {
                 type: 'TEXT_NODE',

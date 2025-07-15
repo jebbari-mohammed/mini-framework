@@ -9,11 +9,8 @@ if (typeof window !== 'undefined') {
 }
 
 // creat root element
-const jsxRoot = jsx("div", { class: "root" }, '')
 
-const rootElement = Render.createElement(jsxRoot)
-
-document.body.prepend(rootElement)
+const rootElement = document.body
 
 Render.init(rootElement)
 
@@ -133,12 +130,14 @@ export function App() {
                 jsx("input", {
                     class: "toggle",
                     type: "checkbox",
+                    "data-testid": "todo-item-toggle",
                     checked: todo.completed,
                     onChange: () => toggleTodo(todo.id)
                 }),
-                jsx("label", { onDblClick: handleEdit }, todo.text),
+                jsx("label", { "data-testid": "todo-item-label", onDblClick: handleEdit }, todo.text),
                 jsx("button", {
                     class: "destroy",
+                    "data-testid": "todo-item-button",
                     onClick: () => deleteTodo(todo.id)
                 })
             ),
@@ -152,78 +151,101 @@ export function App() {
         )
     }
 
-    function Fragment({ children }) {
-        return children;
+    function ClearCompletedButton({ completedTodos, onClick }) {
+
+        if (completedTodos.length > 0) {
+            return jsx("button", {
+                class: "clear-completed",
+                onClick: onClick
+            }, "Clear completed")
+        } else {
+            return jsx("button", {
+                class: "clear-completed",
+                disabled: "",
+                onClick: onClick
+            }, "Clear completed")
+        }
+
+
     }
 
-    const vdom = jsx(Fragment, null,
 
-        jsx("section", { class: "todoapp" },
-            jsx("header", { class: "header" },
-                jsx("h1", null, "todos"),
+    const footer = jsx("footer", { class: "info" },
+        jsx("p", null, "Double-click to edit a todo"),
+        jsx("p", null, "Created by LMOMENYIKIN Team"),
+        jsx("p", null, "Part of LMOMENYIKIN")
+    )
+
+    const vdom = jsx("section", { class: "todoapp", id: "root" },
+        jsx("header", { class: "header", "data-testid": "header" },
+            jsx("h1", null, "todos"),
+            jsx("div", { class: "input-container" },
                 jsx("input", {
                     class: "new-todo",
+                    id: "todo-input",
+                    type: "text",
+                    "data-testid": "text-input",
                     placeholder: "What needs to be done?",
                     onKeyDown: handleKeyDown,
                     ref: inputRef
-                })
-            ),
-            ((currentRoute === "/completed" && completedTodos.length > 0) ||
-                (currentRoute === "/active" && activeTodos.length > 0) ||
-                (currentRoute === "/" && todos.length > 0))
-            && jsx("section", { class: "main" },
+                }),
+                jsx("label", {
+                    class: "visually-hidden",
+                    for: "todo-input"
+                }, "New Todo Input")
+            )
+        ),
+        ((currentRoute === "/completed" && completedTodos.length > 0) ||
+            (currentRoute === "/active" && activeTodos.length > 0) ||
+            (currentRoute === "/" && todos.length > 0))
+        && jsx("main", { class: "main", "data-testid": "main" },
+            jsx("div", { class: "toggle-all-container" },
                 jsx("input", {
                     id: "toggle-all",
                     class: "toggle-all",
                     type: "checkbox",
+                    "data-testid": "toggle-all",
                     checked: todos.length > 0 && todos.every(todo => todo.completed),
                     onChange: toggleAll
                 }),
-                jsx("label", { for: "toggle-all" }, "Mark all as complete"),
-                jsx("ul", { class: "todo-list" },
-                    ...filteredTodos.map(todo => TodoItem({ todo }))
-                )
+                jsx("label", { class: "toggle-all-label", for: "toggle-all" }, "Toggle All Input")
             ),
-            todos.length > 0 && jsx("footer", { class: "footer" },
-                jsx("span", { class: "todo-count" },
-                    jsx("strong", null, activeTodos.length),
-                    ` item${activeTodos.length !== 1 ? 's' : ''} left`
-                ),
-                jsx("ul", { class: "filters" },
-                    jsx("li", null,
-                        jsx("a", {
-                            class: currentRoute === "/" ? "selected" : "",
-                            href: "#/",
-                            onClick: (e) => { e.preventDefault(); navigate("/") }
-                        }, "All")
-                    ),
-                    jsx("li", null,
-                        jsx("a", {
-                            class: currentRoute === "/active" ? "selected" : "",
-                            href: "#/active",
-                            onClick: (e) => { e.preventDefault(); navigate("/active") }
-                        }, "Active")
-                    ),
-                    jsx("li", null,
-                        jsx("a", {
-                            class: currentRoute === "/completed" ? "selected" : "",
-                            href: "#/completed",
-                            onClick: (e) => { e.preventDefault(); navigate("/completed") }
-                        }, "Completed")
-                    )
-                ),
-                completedTodos.length >= 0 && jsx("button", {
-                    class: "clear-completed",
-                    onClick: clearCompleted
-                }, "Clear completed")
+            jsx("ul", { class: "todo-list", "data-testid": "todo-list" },
+                ...filteredTodos.map(todo => TodoItem({ todo }))
             )
         ),
-        jsx("footer", { class: "info" },
-            jsx("p", null, "Double-click to edit a todo"),
-            jsx("p", null, "Created by LMOMENYIKIN Team"),
-            jsx("p", null, "Part of LMOMENYIKIN")
-        ))
+        todos.length > 0 && jsx("footer", { class: "footer", "data-testid": "footer" },
+            jsx("span", { class: "todo-count" }, `${activeTodos.length} item${activeTodos.length !== 1 ? 's' : ''} left`
+            ),
+            jsx("ul", { class: "filters", "data-testid": "footer-navigation", },
+                jsx("li", null,
+                    jsx("a", {
+                        class: currentRoute === "/" ? "selected" : "",
+                        href: "#/",
+                        onClick: (e) => { e.preventDefault(); navigate("/") }
+                    }, "All")
+                ),
+                jsx("li", null,
+                    jsx("a", {
+                        class: currentRoute === "/active" ? "selected" : "",
+                        href: "#/active",
+                        onClick: (e) => { e.preventDefault(); navigate("/active") }
+                    }, "Active")
+                ),
+                jsx("li", null,
+                    jsx("a", {
+                        class: currentRoute === "/completed" ? "selected" : "",
+                        href: "#/completed",
+                        onClick: (e) => { e.preventDefault(); navigate("/completed") }
+                    }, "Completed")
+                )
+            ),
+            jsx(ClearCompletedButton, { completedTodos: completedTodos, onClick: clearCompleted })
+        )
+    )
 
-    return vdom
+
+
+    return [vdom, footer]
 }
 Render.render(App)
