@@ -8,13 +8,6 @@ if (typeof window !== 'undefined') {
     setTimeout(Router.initRouter, 0);
 }
 
-// creat root element
-
-const rootElement = document.body
-
-Render.init(rootElement)
-
-
 
 export function App() {
 
@@ -246,7 +239,11 @@ export function App() {
                 }, "New Todo Input")
             )
         ),
-         (currentRoute.startsWith("/") && todos.length > 0) && jsx("main", { class: "main", "data-testid": "main" },
+        
+        ((currentRoute === "/completed" && completedTodos.length > 0) ||		     
+            (currentRoute === "/active" && activeTodos.length > 0) ||		
+            (currentRoute === "/" && todos.length > 0))		
+        && jsx("main", { class: "main", "data-testid": "main" },
             jsx("div", { class: "toggle-all-container" },
                 jsx("input", {
                     id: "toggle-all",

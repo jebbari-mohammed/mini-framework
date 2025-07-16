@@ -1,4 +1,3 @@
-import { jsx } from "./jsx.js"
 import { DOMDiff } from "./dom-diff.js"
 import { resetHookIndices } from "./hooks.js"
 import { VirtualDOM } from "./virtual-dom.js"
@@ -9,11 +8,9 @@ export const Render = (function () {
     let currentVDOM = null
     let currentRealDOM = null
 
-    let rootElement = null
+    let rootElement = document.body
 
-    function init(root) {
-        rootElement = root
-    }
+    
 
     function render(App) {
         renderCount++
@@ -49,7 +46,6 @@ export const Render = (function () {
     }
 
     return {
-        init,
         render,
         createElement
     }
