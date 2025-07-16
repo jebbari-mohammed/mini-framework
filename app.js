@@ -221,21 +221,6 @@ export function App() {
     }
 
 
-    const notFound = jsx("div", { class: "container" },
-        jsx("h1", { class: "ha" }, "404"),
-        jsx("p", null, jsx("strong", null, "File not found")),
-        jsx("p", null, jsx("strong", null, `
-        The site configured at this address does not
-        contain the requested file.
-      `)),
-        jsx("p", null, jsx("strong", null, `
-        If this is your site, make sure that the filename case matches the URL
-        as well as any file permissions.`, jsx("br", null), `
-        For root URLs (like ` , jsx("code", null, `http://example.com/`), `) you must provide an
-        `), jsx("code", null, "index.html"), ` file. `
-        ))
-
-
     const footer = jsx("footer", { class: "info" },
         jsx("p", null, "Double-click to edit a todo"),
         jsx("p", null, "Created by LMOMENYIKIN Team"),
@@ -309,6 +294,6 @@ export function App() {
 
 
 
-    return [vdom, footer, notFound]
+    return [vdom, footer]
 }
 Render.render(App)
