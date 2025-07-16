@@ -136,24 +136,24 @@ export function App() {
 
         function inputComponent({ toggleTodo, deleteTodo, handleEdit, handleSave, handleBlur, handelFocus, todo, editText, isEditing }) {
             if (isEditing) {
-                console.log("Editing mode for todo" + todo.id);
                 
                 return jsx("div", { class: "view" },
                     jsx("div", {
                         class: "input-container",
                     },
                         jsx("input", {
-                            class: "edit",
+                            class: "new-todo",
+                            id:"todo-input",
+                            type:"text",
+                            "data-testid": "text-input",
                             value: editText,
                             onKeyDown: handleSave,
                             onBlur: handleBlur,
                             autoFocus: true,
-                        })
+                        },),
+                        jsx("label",{class:"visually-hidden",for:"todo-input"})
                     ))
-
-
-            } else {
-                
+            } else {   
                 return jsx("div", { class: "view" },
                     jsx("input", {
                         class: "toggle",
@@ -178,10 +178,9 @@ export function App() {
 
 
         return jsx("li", {
-            class: `${todo.completed ? "completed" : ""}${isEditing ? " editing" : ""}`,
+            class: `${todo.completed ? "completed" : ""}`,
             "data-testid": "todo-item",
         },
-
             jsx(inputComponent, {
                 toggleTodo,
                 deleteTodo,

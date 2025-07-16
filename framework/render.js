@@ -31,7 +31,6 @@ export const Render = (function () {
             rootElement.innerHTML = ''
             currentRealDOM = VirtualDOM.createRealElement(newVDOM)
             const footerDOM = VirtualDOM.createRealElement(VirtualDOM.createVirtualNode(footer))
-            console.log(footer, footerDOM);
             rootElement.append(currentRealDOM, footerDOM)
             currentVDOM = newVDOM
         } else {
