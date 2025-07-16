@@ -75,6 +75,9 @@ export function App() {
         return true
     })
 
+    console.log(filteredTodos);
+    
+
     // Toggle all todos
     function toggleAll() {
         const allCompleted = filteredTodos.every(todo => todo.completed)
@@ -106,7 +109,7 @@ export function App() {
 
         function handleEdit() {
             console.log(1111);
-            
+
             setEditingId(todo.id)
             setEditText(todo.text)
         }
@@ -136,24 +139,24 @@ export function App() {
 
         function inputComponent({ toggleTodo, deleteTodo, handleEdit, handleSave, handleBlur, handelFocus, todo, editText, isEditing }) {
             if (isEditing) {
-                
+
                 return jsx("div", { class: "view" },
                     jsx("div", {
                         class: "input-container",
                     },
                         jsx("input", {
                             class: "new-todo",
-                            id:"todo-input",
-                            type:"text",
+                            id: "todo-input",
+                            type: "text",
                             "data-testid": "text-input",
                             value: editText,
                             onKeyDown: handleSave,
                             onBlur: handleBlur,
                             autoFocus: true,
                         },),
-                        jsx("label",{class:"visually-hidden",for:"todo-input"})
+                        jsx("label", { class: "visually-hidden", for: "todo-input" })
                     ))
-            } else {   
+            } else {
                 return jsx("div", { class: "view" },
                     jsx("input", {
                         class: "toggle",
@@ -218,6 +221,21 @@ export function App() {
     }
 
 
+    const notFound = jsx("div", { class: "container" },
+        jsx("h1", { class: "ha" }, "404"),
+        jsx("p", null, jsx("strong", null, "File not found")),
+        jsx("p", null, jsx("strong", null, `
+        The site configured at this address does not
+        contain the requested file.
+      `)),
+        jsx("p", null, jsx("strong", null, `
+        If this is your site, make sure that the filename case matches the URL
+        as well as any file permissions.`, jsx("br", null), `
+        For root URLs (like ` , jsx("code", null, `http://example.com/`), `) you must provide an
+        `), jsx("code", null, "index.html"), ` file. `
+        ))
+
+
     const footer = jsx("footer", { class: "info" },
         jsx("p", null, "Double-click to edit a todo"),
         jsx("p", null, "Created by LMOMENYIKIN Team"),
@@ -225,7 +243,7 @@ export function App() {
     )
 
     const vdom = jsx("section", { class: "todoapp", id: "root" },
-        jsx("header", { class: "header", "data-testid": "header" },
+        (window.location.hash.startsWith("#/") || window.location.hash === "") && jsx("header", { class: "header", "data-testid": "header" },
             jsx("h1", null, "todos"),
             jsx("div", { class: "input-container" },
                 jsx("input", {
@@ -243,10 +261,7 @@ export function App() {
                 }, "New Todo Input")
             )
         ),
-        ((currentRoute === "/completed" && completedTodos.length > 0) ||
-            (currentRoute === "/active" && activeTodos.length > 0) ||
-            (currentRoute === "/" && todos.length > 0))
-        && jsx("main", { class: "main", "data-testid": "main" },
+         (currentRoute.startsWith("/") && todos.length > 0) && jsx("main", { class: "main", "data-testid": "main" },
             jsx("div", { class: "toggle-all-container" },
                 jsx("input", {
                     id: "toggle-all",
@@ -294,6 +309,6 @@ export function App() {
 
 
 
-    return [vdom, footer]
+    return [vdom, footer, notFound]
 }
 Render.render(App)

@@ -9,7 +9,7 @@ export const Router = (function () {
 
         function navigate(path) {
             currentRoute = path
-            window.location.hash = path === "/" ? "" : path
+            window.location.hash = path === "/" ? "#/" : path
 
             if (typeof Render.render(App) !== 'undefined') {
                 Render.render(App)
@@ -35,7 +35,7 @@ export const Router = (function () {
             }
         }
 
-        window.addEventListener('hashchange', updateRoute)
+        window.onhashchange = updateRoute
         updateRoute()
     }
 
