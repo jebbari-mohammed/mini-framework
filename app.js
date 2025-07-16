@@ -104,10 +104,13 @@ export function App() {
 
         const isSaving = useRef(false)
 
-        function handleEdit() {
+        function handleEdit() {            
             setEditingId(todo.id)
             setEditText(todo.text)
         }
+
+        console.log(isEditing);
+        
 
         function handleSave(e) {
             if (e.key === "Enter" && e.target.value.trim().length > 2) {
@@ -132,9 +135,8 @@ export function App() {
 
 
         return jsx("li", {
-            class: `${todo.completed ? "completed" : ""}${isEditing ? "editing" : ""}`,
+            class: `${todo.completed ? "completed" : ""}${isEditing ? " editing" : ""}`,
             "data-testid": "todo-item",
-
         },
             jsx("div", { class: "view" },
                 jsx("input", {
