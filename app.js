@@ -75,9 +75,9 @@ export function App() {
         return true
     })
 
-      // Toggle all todos
+    // Toggle all todos
     function toggleAll() {
-            const allCompleted = filteredTodos.every(todo => todo.completed)
+        const allCompleted = filteredTodos.every(todo => todo.completed)
         setTodos(prev => prev.map(todo => ({ ...todo, completed: !allCompleted })))
     }
 
@@ -104,13 +104,13 @@ export function App() {
 
         const isSaving = useRef(false)
 
-        function handleEdit() {            
+        function handleEdit() {
+            console.log(1111);
+            
             setEditingId(todo.id)
             setEditText(todo.text)
         }
 
-        console.log(isEditing);
-        
 
         function handleSave(e) {
             if (e.key === "Enter" && e.target.value.trim().length > 2) {
@@ -134,36 +134,71 @@ export function App() {
         }
 
 
+        function inputComponent({ toggleTodo, deleteTodo, handleEdit, handleSave, handleBlur, handelFocus, todo, editText, isEditing }) {
+            if (isEditing) {
+                console.log("Editing mode for todo" + todo.id);
+                
+                return jsx("div", { class: "view" },
+                    jsx("div", {
+                        class: "input-container",
+                    },
+                        jsx("input", {
+                            class: "edit",
+                            value: editText,
+                            onKeyDown: handleSave,
+                            onBlur: handleBlur,
+                            autoFocus: true,
+                        })
+                    ))
+
+
+            } else {
+                
+                return jsx("div", { class: "view" },
+                    jsx("input", {
+                        class: "toggle",
+                        type: "checkbox",
+                        "data-testid": "todo-item-toggle",
+                        checked: todo.completed,
+                        onChange: () => toggleTodo(todo.id),
+                        onfocus: (e) => handelFocus(e, todo.id)
+                    }),
+                    jsx("label", { "data-testid": "todo-item-label", onDblClick: handleEdit }, todo.text),
+                    jsx("button", {
+                        class: "destroy",
+                        "data-testid": "todo-item-button",
+                        onClick: () => deleteTodo(todo.id)
+
+                    })
+                )
+
+
+            }
+        }
+
+
         return jsx("li", {
             class: `${todo.completed ? "completed" : ""}${isEditing ? " editing" : ""}`,
             "data-testid": "todo-item",
         },
-            jsx("div", { class: "view" },
-                jsx("input", {
-                    class: "toggle",
-                    type: "checkbox",
-                    "data-testid": "todo-item-toggle",
-                    checked: todo.completed,
-                    onChange: () => toggleTodo(todo.id),
-                    onfocus: (e) => handelFocus(e, todo.id)
-                }),
-                jsx("label", { "data-testid": "todo-item-label", onDblClick: handleEdit }, todo.text),
-                jsx("button", {
-                    class: "destroy",
-                    "data-testid": "todo-item-button",
-                    onClick: () => deleteTodo(todo.id)
 
-                })
-            ),
-            isEditing && jsx("input", {
-                class: "edit",
-                value: editText,
-                onKeyDown: handleSave,
-                onBlur: handleBlur,
-                autoFocus: true
-            })
+            jsx(inputComponent, {
+                toggleTodo,
+                deleteTodo,
+                handleEdit,
+                handleSave,
+                handleBlur,
+                handelFocus,
+                todo,
+                editText,
+                isEditing
+            }),
+
         )
     }
+
+
+
 
     function ClearCompletedButton({ completedTodos, onClick }) {
 
