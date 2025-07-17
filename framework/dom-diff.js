@@ -13,12 +13,9 @@ export const DOMDiff = (function () {
 
             if (key.startsWith('on')) {
                 // Always remove old event and add new event
-                const eventName = key.slice(2).toLowerCase()
-                if (oldValue) {
-                    element.removeEventListener(eventName, oldValue)
-                }
+                const eventName = key.toLowerCase()
                 if (typeof newValue === 'function') {
-                    element.addEventListener(eventName, newValue)
+                    element[eventName] = newValue
                 }
                 continue
             }

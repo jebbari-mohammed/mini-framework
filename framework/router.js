@@ -11,9 +11,7 @@ export const Router = (function () {
             currentRoute = path
             window.location.hash = path === "/" ? "#/" : path
 
-            if (typeof Render.render(App) !== 'undefined') {
                 Render.render(App)
-            }
         }
 
         function getCurrentRoute() {
@@ -29,9 +27,8 @@ export const Router = (function () {
             const hash = window.location.hash.slice(1) || "/"
             if (hash !== currentRoute) {
                 currentRoute = hash
-                if (typeof Render.render(App) !== 'undefined') {
+
                     Render.render(App)
-                }
             }
         }
 

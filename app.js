@@ -81,7 +81,6 @@ export function App() {
         return true
     })
 
-    console.log(filteredTodos);
     
 
     // Toggle all todos
@@ -122,7 +121,7 @@ export function App() {
 
 
         function handleSave(e) {
-            if (e.key === "Enter" && e.target.value.trim().length > 2) {
+            if (e.key === "Enter" && e.target.value.trim().length >= 2) {
                 isSaving.current = true
                 editTodo(todo.id, e.target.value.trim())
                 setEditingId(null)
@@ -136,10 +135,7 @@ export function App() {
                 return
             }
 
-            if (editText.trim()) {
-                editTodo(todo.id, editText.trim())
                 setEditingId(null)
-            }
         }
 
 

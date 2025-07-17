@@ -35,8 +35,8 @@ export const VirtualDOM = (function () {
         // Handle attributes
         for (let [name, value] of Object.entries(vNode.attrs || {})) {
             if (name.startsWith('on') && typeof value === 'function') {
-                const eventName = name.slice(2).toLowerCase()
-                element.addEventListener(eventName, value)
+                const eventName = name.toLowerCase()
+                element[eventName] = value
             } else if (name === "ref" && value) {
                 value.current = element
             } else if (name === "checked" || name === "selected") {

@@ -4,7 +4,7 @@ import { VirtualDOM } from "./virtual-dom.js"
 
 // Renderer implementation
 export const Render = (function () {
-    let renderCount = 0
+
     let currentVDOM = null
     let currentRealDOM = null
 
@@ -13,11 +13,10 @@ export const Render = (function () {
     
 
     function render(App) {
-        renderCount++
+
 
         resetHookIndices()
 
-        if (!rootElement) return
 
         const [jsxBody, footer, aside] = App()
 
@@ -29,8 +28,8 @@ export const Render = (function () {
         if (!currentVDOM || !currentRealDOM) {
             rootElement.innerHTML = ''
             currentRealDOM = VirtualDOM.createRealElement(newVDOM)
-            const footerDOM = VirtualDOM.createRealElement(VirtualDOM.createVirtualNode(footer))
-            const asideDOM = VirtualDOM.createRealElement(VirtualDOM.createVirtualNode(aside))
+            const footerDOM = createElement(footer)
+            const asideDOM = createElement(aside)
 
             rootElement.append(currentRealDOM, footerDOM, asideDOM)
             currentVDOM = newVDOM
