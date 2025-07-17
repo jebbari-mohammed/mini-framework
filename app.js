@@ -3,6 +3,19 @@ import { jsx } from "./framework/jsx.js"
 import { Render } from "./framework/render.js";
 import { Router } from "./framework/router.js"
 
+// HTML entity escaping to prevent XSS
+function escapeHtml(str) {
+    const map = {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#x27;",
+        "/": "&#x2F;"
+    };
+    return str.replace(/[&<>"'/]/g, m => map[m]);
+}
+
 // Initialize router when framework loads
 if (typeof window !== 'undefined') {
     setTimeout(Router.initRouter, 0);
@@ -159,7 +172,7 @@ export function App() {
                         onChange: () => toggleTodo(todo.id),
                         onfocus: (e) => handelFocus(e, todo.id)
                     }),
-                    jsx("label", { "data-testid": "todo-item-label", onDblClick: handleEdit }, todo.text),
+                    jsx("label", { "data-testid": "todo-item-label", onDblClick: handleEdit }, escapeHtml(todo.text)),
                     jsx("button", {
                         class: "destroy",
                         "data-testid": "todo-item-button",
