@@ -218,7 +218,7 @@ export function App() {
 
     const aside = jsx("aside", { class: "learn" },
         jsx("header", null,
-            jsx("h3", null, "MostJS TodoMVC"),
+            jsx("h3", null, "Mes3od React"),
             jsx("span", { class: "source-links" },
                 jsx("h5", null, "Source:"),
                 jsx("a", { href: "https://learn.zone01oujda.ma/git/mojebbari/mini-framework" }, "source")
@@ -272,7 +272,7 @@ export function App() {
         
         ((currentRoute === "/completed" && completedTodos.length > 0) ||		     
             (currentRoute === "/active" && activeTodos.length > 0) ||		
-            (currentRoute === "/" && todos.length > 0))		
+            (currentRoute.startsWith("/") && todos.length > 0))		
         && jsx("main", { class: "main", "data-testid": "main" },
             jsx("div", { class: "toggle-all-container" },
                 jsx("input", {
@@ -289,7 +289,7 @@ export function App() {
                 ...filteredTodos.map(todo => TodoItem({ todo }))
             )
         ),
-        todos.length > 0 && jsx("footer", { class: "footer", "data-testid": "footer" },
+          (todos.length > 0 && currentRoute.startsWith("/")) && jsx("footer", { class: "footer", "data-testid": "footer" },
             jsx("span", { class: "todo-count" }, `${activeTodos.length} item${activeTodos.length !== 1 ? 's' : ''} left`
             ),
             jsx("ul", { class: "filters", "data-testid": "footer-navigation", },
