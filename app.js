@@ -218,7 +218,7 @@ export function App() {
 
     const aside = jsx("aside", { class: "learn" },
         jsx("header", null,
-            jsx("h3", null, "Mes3od React"),
+            jsx("h3", null, "MINI REACT"),
             jsx("span", { class: "source-links" },
                 jsx("h5", null, "Source:"),
                 jsx("a", { href: "https://learn.zone01oujda.ma/git/mojebbari/mini-framework" }, "source")
@@ -228,7 +228,7 @@ export function App() {
                 jsx("p", null, "Mini-Framework is a lightweight JavaScript library for building interactive user interfaces. Its core principles are simplicity, performance, and modularity. Simply define your components using JSX-like syntax and our framework will efficiently update the DOM when your application state changes. Built with a virtual DOM diffing algorithm, custom hooks system, and hash-based routing, it provides a familiar development experience while maintaining a small footprint and fast rendering."),
                 jsx("footer", { class: "slide-footer" },
                    
-                    jsx("h5", null, "            Source:"),
+                    jsx("h5", null, "            Make by:"),
                     jsx("a", { href: "https://learn.zone01oujda.ma/git/ajebbari" }, "@ajebbari"),
                     jsx("a", { href: "https://learn.zone01oujda.ma/git/mojebbari" }, "@mojebbari"),
                     jsx("a", { href: "https://learn.zone01oujda.ma/git/ajemi" }, "@ajemi"),
@@ -271,8 +271,8 @@ export function App() {
         ),
         
         ((currentRoute === "/completed" && completedTodos.length > 0) ||		     
-            (currentRoute === "/active" && activeTodos.length > 0) ||		
-            (currentRoute.startsWith("/") && todos.length > 0))		
+        (currentRoute === "/active" && activeTodos.length > 0) ||		
+        ((currentRoute.startsWith("/") && currentRoute != "/active" && currentRoute != "/completed") && todos.length > 0))			
         && jsx("main", { class: "main", "data-testid": "main" },
             jsx("div", { class: "toggle-all-container" },
                 jsx("input", {
