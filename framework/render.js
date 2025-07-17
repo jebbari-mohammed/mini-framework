@@ -19,7 +19,7 @@ export const Render = (function () {
 
         if (!rootElement) return
 
-        const [jsxBody, footer] = App()
+        const [jsxBody, footer, aside] = App()
 
 
         // Generate new Virtual DOM
@@ -30,7 +30,9 @@ export const Render = (function () {
             rootElement.innerHTML = ''
             currentRealDOM = VirtualDOM.createRealElement(newVDOM)
             const footerDOM = VirtualDOM.createRealElement(VirtualDOM.createVirtualNode(footer))
-            rootElement.append(currentRealDOM, footerDOM)
+            const asideDOM = VirtualDOM.createRealElement(VirtualDOM.createVirtualNode(aside))
+
+            rootElement.append(currentRealDOM, footerDOM, asideDOM)
             currentVDOM = newVDOM
         } else {
 

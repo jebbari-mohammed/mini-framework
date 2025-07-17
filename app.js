@@ -213,6 +213,36 @@ export function App() {
 
     }
 
+    // aside component ------------------------------------------------------------------------------------------------
+
+
+    const aside = jsx("aside", { class: "learn" },
+        jsx("header", null,
+            jsx("h3", null, "MostJS TodoMVC"),
+            jsx("span", { class: "source-links" },
+                jsx("h5", null, "Source:"),
+                jsx("a", { href: "https://learn.zone01oujda.ma/git/mojebbari/mini-framework" }, "source")
+            ),
+            jsx("hr", null),
+            jsx("blockquote", { class: "quote speech-bubble" },
+                jsx("p", null, "Mini-Framework is a lightweight JavaScript library for building interactive user interfaces. Its core principles are simplicity, performance, and modularity. Simply define your components using JSX-like syntax and our framework will efficiently update the DOM when your application state changes. Built with a virtual DOM diffing algorithm, custom hooks system, and hash-based routing, it provides a familiar development experience while maintaining a small footprint and fast rendering."),
+                jsx("footer", { class: "slide-footer" },
+                   
+                    jsx("h5", null, "            Source:"),
+                    jsx("a", { href: "https://learn.zone01oujda.ma/git/ajebbari" }, "@ajebbari"),
+                    jsx("a", { href: "https://learn.zone01oujda.ma/git/mojebbari" }, "@mojebbari"),
+                    jsx("a", { href: "https://learn.zone01oujda.ma/git/ajemi" }, "@ajemi"),
+                    jsx("a", { href: "https://learn.zone01oujda.ma/git/sohachimi" }, "@sohachimi")
+                )
+            ),
+            jsx("hr", null),
+            jsx("h4", null, "Official Resources"),
+            jsx("ul", null,
+                jsx("li", null, jsx("a", { href: "https://learn.zone01oujda.ma/git/mojebbari/mini-framework" }, "Quickstart")),
+                jsx("li", null, jsx("a", { href: "https://learn.zone01oujda.ma/git/mojebbari/mini-framework" }, "Documentation"))
+            )
+        )
+    );
 
     const footer = jsx("footer", { class: "info" },
         jsx("p", null, "Double-click to edit a todo"),
@@ -291,6 +321,6 @@ export function App() {
 
 
 
-    return [vdom, footer]
+    return [vdom, footer, aside];
 }
 Render.render(App)
